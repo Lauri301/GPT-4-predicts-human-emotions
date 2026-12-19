@@ -1,4 +1,4 @@
-# GPT social perception: Calculate how similarly GPT4.1 evaluated megaperception clip experiment data compared to real human participants
+# GPT emotions: Calculate how similarly GPT evaluated VD2 clip experiment data compared to real human participants
 # (video dataset 2)
 #
 # Process:
@@ -7,7 +7,7 @@
 #       3. Calculate the average between GPT ratings and human average  (calculated over all raters)
 #       4. Store results separately for each K for later comparison.
 
-# Severi Santavirta 27.5.2025, Lauri Suominen 21.8.2025
+# Severi Santavirta 19.12.2026, Lauri Suominen 21.8.2025
 
 library(psych)
 library(gtools)
@@ -18,10 +18,10 @@ require(lattice)
 ##-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # Define all paths
 
-gpt_data_all_average_path <- 'path/data/VD2/ratings/data/gpt_4-1_data/average/all_averages/output_average_10_files_1_2_3_4_5_6_7_8_9_10.csv'
-human_data_batches_path <- 'path/data/VD2/ratings/data/human_data/data_csv'
-average_corr_table_save_path <- 'path/data/VD2/ratings/data/average_corr_tables'
-scatterplot_avgcorr_save_path <- 'path/data/VD2/ratings/analysis_gpt_4-1'
+gpt_data_all_average_path <- '/data/VD2/ratings/data/gpt_6-1_Terra_data/average/all_average/output_average_10_files_1_2_3_4_5_6_7_8_9_10.csv'
+human_data_batches_path <- '/data/VD2/ratings/data/human_data/data_csv'
+average_corr_table_save_path <- '/fig4/vd2/avgcorr_tables'
+scatterplot_avgcorr_save_path <- '/fig4/vd2'
 
 ##-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # Load preprocessed GPT data
@@ -43,7 +43,7 @@ colnames(data_gpt)[colnames(data_gpt) == 'A sense of safety'] <- 'Safety'
 colnames(data_gpt)[colnames(data_gpt) == 'Like this is something you would want to approach'] <- 'Approach'
 
 ##-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-# Calculate correlations between GPT and human average as well as correlations between human raters separately for each videoset (6 set) and feature (136 features)
+# Calculate correlations between GPT and human average as well as correlations between human raters separately for each videoset (6 set) and feature (48 features)
 
 # How many stimulus sets
 n_sets = 4
@@ -67,8 +67,8 @@ for(ki in khuman){
       
       # Load human data
       data_human <- read.csv(paste(human_data_batches_path, '/',features[feat],"_",set,".csv",sep=""))
-      rownames(data_human) <- data_human$Row
-      data_human$Row <- NULL
+      rownames(data_human) <- sub("\\.mp4$", "", data_human$vids)
+      data_human$vids <- NULL
       
       # Check include videos and take all values of that
       include_vid <- intersect(rownames(data_human),rownames(data_gpt))
@@ -156,10 +156,10 @@ for(kj in khuman){
     geom_point(size=2) +
     geom_text_repel(box.padding = 0.3, max.overlaps = Inf,size = 6,segment.size = 0.1) +
     geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "red") +  # Add y = x line
-    ylab("Agreement of GPT-4V") +
+    ylab("Agreement of GPT-6") +
     xlab("Intersubject consistency") +
     scale_x_continuous(limits = c(0,1)) +
-    scale_y_continuous(limits = c(0,1)) +
+    scale_y_continuous(limits = c(-0.1,1)) +
     theme_minimal() +
     theme(axis.title = element_text(size=24),
           axis.text = element_text(size=20))
