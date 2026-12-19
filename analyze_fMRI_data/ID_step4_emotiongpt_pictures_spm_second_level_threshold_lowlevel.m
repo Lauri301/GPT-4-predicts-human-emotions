@@ -1,4 +1,4 @@
-%% EmotionGPT: Threshold second level fMRI results for lowlevel features with two statistical significance levels
+%% EmotionGPT: Threshold pictures second level fMRI results for lowlevel features with two statistical significance levels
 
 % Severi Santavirta & Yuhang Wu 15.5.2024, Lauri Suominen 1.2.2026
 
