@@ -1,4 +1,4 @@
-%% EmotionGPT: First level analyses of the localizer fMRI data with lowlevel regressors
+%% EmotionGPT: First level analyses of the image fMRI data with lowlevel regressors
 % Batch the first level analysis over lowlevel features
 %
 % Severi Santavirta, Lauri Suominen 1.2.2026
