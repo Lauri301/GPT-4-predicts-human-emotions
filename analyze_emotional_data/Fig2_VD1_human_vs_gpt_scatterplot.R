@@ -1,4 +1,4 @@
-# The overall similarity of the emotion ratings between GPT-4 and humans for video dataset 1
+# The overall similarity of the emotion ratings between GPT and humans for video dataset 1
 #
 # Lauri Suominen 21.8.2025
 
