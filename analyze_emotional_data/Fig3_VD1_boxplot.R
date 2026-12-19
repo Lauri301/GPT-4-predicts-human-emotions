@@ -1,4 +1,4 @@
-# Boxplot of emotion-specific distances between human and GPT-4 ratings for video dataset 1
+# Boxplot of emotion-specific distances between human and GPT ratings for video dataset 1
 #
 # Lauri Suominen 21.8.2025
 
