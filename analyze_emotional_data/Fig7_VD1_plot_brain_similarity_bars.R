@@ -1,4 +1,4 @@
-# GPT social perception: Plot the brain result similarities for each feature as a bar plot (GPT4.1 data)
+# GPT emotions: Plot the brain result similarities for each feature as a bar plot (GPT data)
 # (video dataset 1)
 #
 # Yuhang Wu & Severi Santavirta 8.8.2024, Lauri Suominen 21.8.2025
