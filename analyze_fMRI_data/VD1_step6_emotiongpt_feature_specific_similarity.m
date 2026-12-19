@@ -1,5 +1,5 @@
-%% EmotionGPT:: Compare the emotion specific fMRI results for emotional evaluation between GPT-4 and humans
-% The following metrics for evaluating the reliability of GPT-4 derived brain response patterns are calculated
+%% EmotionGPT: Compare the emotion specific fMRI results for emotional evaluation between GPT and humans
+% The following metrics for evaluating the reliability of GPT derived brain response patterns are calculated
 % correlation = Correlation between the unthresholded second level beta maps
 % tp_norm = How many true positives out of all positive voxels (positive predictive value, PPV)
 % fp_norm = How many false positives out of all positive voxels (false discovery rate, FDR)
